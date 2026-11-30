@@ -71,7 +71,7 @@ export class PdfCommand extends CommandRunner {
   }
 
   @Option({
-    flags: '-i, --id [buildId]',
+    flags: '-i, --buildId [buildId]',
   })
   parseBuildId(buildId: string): string {
     return buildId;
