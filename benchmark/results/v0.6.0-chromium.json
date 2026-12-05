@@ -1,0 +1,136 @@
+{
+  "name": "v0.6.0-chromium",
+  "date": "2026-12-05T16:48:58.546Z",
+  "options": {
+    "image": "nestjs-pdf-bench:chromium",
+    "name": "v0.6.0-chromium",
+    "scenarios": "simple,heavy",
+    "concurrency": "1,2,5,10",
+    "requests": "3",
+    "soak": "100",
+    "browser": "chromium",
+    "headless": "true",
+    "pdf-error": false,
+    "memory": "1g",
+    "cpus": "2",
+    "port": "3999"
+  },
+  "levels": [
+    {
+      "scenario": "simple",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 757,
+      "p95": 1050,
+      "rps": 1.28,
+      "peakMb": 181,
+      "peakTotalMb": 210,
+      "peakProcs": 16,
+      "afterMb": 35,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 2173,
+      "p95": 2496,
+      "rps": 0.93,
+      "peakMb": 318,
+      "peakTotalMb": 369,
+      "peakProcs": 30,
+      "afterMb": 43,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 5,
+      "total": 15,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 3398,
+      "p95": 3787,
+      "rps": 1.45,
+      "peakMb": 733,
+      "peakTotalMb": 836,
+      "peakProcs": 73,
+      "afterMb": 47,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 10,
+      "total": 30,
+      "errors": 24,
+      "pdfKb": 18,
+      "p50": 102843,
+      "p95": 120001,
+      "rps": 0.1,
+      "peakMb": 955,
+      "peakTotalMb": 1024,
+      "peakProcs": 114,
+      "afterMb": 789,
+      "afterProcs": 81
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 3,
+      "pdfKb": 3482,
+      "p50": 3290,
+      "p95": 120001,
+      "rps": 0.03,
+      "peakMb": 940,
+      "peakTotalMb": 1024,
+      "peakProcs": 112,
+      "afterMb": 528,
+      "afterProcs": 51
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 7,
+      "pdfKb": 3482,
+      "p50": 32908,
+      "p95": 120002,
+      "rps": 0.04,
+      "peakMb": 942,
+      "peakTotalMb": 1024,
+      "peakProcs": 112,
+      "afterMb": 329,
+      "afterProcs": 31
+    }
+  ],
+  "startup": {
+    "ms": 885,
+    "peakMb": 39
+  },
+  "idle": {
+    "avgMb": 39,
+    "endMb": 39,
+    "procs": 1
+  },
+  "soak": {
+    "total": 100,
+    "errors": 0,
+    "pdfKb": 18,
+    "p50": 1533,
+    "p95": 1661,
+    "rps": 1.31,
+    "peakMb": 614,
+    "peakProcs": 61
+  },
+  "final": {
+    "avgMb": 345,
+    "endMb": 345,
+    "procs": 31
+  },
+  "oomKilled": true,
+  "logsTail": "\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:03:29 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m\n\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:05:48 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m"
+}
