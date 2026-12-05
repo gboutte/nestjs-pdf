@@ -1,0 +1,3 @@
+# Round 2: chrome-headless-shell across versions (~1 year, ~6 months, current stable)
+chrome-hs-146    chrome-headless-shell  146.0.7680.165  shell
+chrome-hs-152    chrome-headless-shell  152.0.7977.82   shell
