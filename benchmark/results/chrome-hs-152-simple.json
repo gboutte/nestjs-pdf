@@ -1,0 +1,96 @@
+{
+  "name": "chrome-hs-152-simple",
+  "date": "2026-12-05T17:38:13.520Z",
+  "options": {
+    "image": "nestjs-pdf-bench:chrome-hs-152",
+    "name": "chrome-hs-152-simple",
+    "browser": "chrome-headless-shell",
+    "headless": "shell",
+    "scenarios": "simple",
+    "concurrency": "1,2,5,10",
+    "requests": "3",
+    "pdf-error": false,
+    "memory": "1g",
+    "cpus": "2",
+    "soak": "0",
+    "port": "3999"
+  },
+  "levels": [
+    {
+      "scenario": "simple",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 179,
+      "p95": 213,
+      "rps": 5.5,
+      "peakMb": 99,
+      "peakTotalMb": 115,
+      "peakProcs": 10,
+      "afterMb": 42,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 329,
+      "p95": 359,
+      "rps": 5.98,
+      "peakMb": 152,
+      "peakTotalMb": 178,
+      "peakProcs": 19,
+      "afterMb": 45,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 5,
+      "total": 15,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 884,
+      "p95": 1028,
+      "rps": 5.59,
+      "peakMb": 320,
+      "peakTotalMb": 388,
+      "peakProcs": 46,
+      "afterMb": 46,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 10,
+      "total": 30,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 1783,
+      "p95": 2159,
+      "rps": 5.49,
+      "peakMb": 621,
+      "peakTotalMb": 741,
+      "peakProcs": 91,
+      "afterMb": 50,
+      "afterProcs": 1
+    }
+  ],
+  "startup": {
+    "ms": 558,
+    "peakMb": 37
+  },
+  "idle": {
+    "avgMb": 38,
+    "endMb": 38,
+    "procs": 1
+  },
+  "final": {
+    "avgMb": 49,
+    "endMb": 35,
+    "procs": 1
+  },
+  "oomKilled": false,
+  "logsTail": ""
+}
