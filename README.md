@@ -112,10 +112,11 @@ export class AppController {
 # Command
 
 You can use the command `nestjs-pdf install` to install the browser you want to use.
-You can specify 3 parameters:
+You can specify 4 parameters:
 - `--browser`: The browser to use for the PDF generation. Allowed values `chromium`, `chrome`, `chrome-headless-shell`, `firefox`, `chromedriver`([Official documentation of Browser](https://pptr.dev/browsers-api/browsers.browser))
 - `--browser-tag`: The version of the browser to use for the PDF generation. Allowed values `stable`, `latest`, `beta`, `dev`, `canary`
 - `--lock`: Define if you want to lock version of the browser. Allowed values `true`,`false`
+- `--buildId` (`-i`): Force a specific build id of the browser to install (e.g. `137.0.7151.70`)
 
 # BaseUrl
 
