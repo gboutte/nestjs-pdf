@@ -1,0 +1,26 @@
+{
+  "name": "nestjs-pdf-benchmark-app",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@gboutte/nestjs-hbs": "^0",
+    "@gboutte/nestjs-pdf": "file:../..",
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/platform-express": "^11.0.1",
+    "@puppeteer/browsers": "^2.0.0",
+    "nest-commander": "^3.0.0",
+    "puppeteer": "^24.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.3"
+  }
+}

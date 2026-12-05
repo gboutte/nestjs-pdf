@@ -1,0 +1,96 @@
+{
+  "name": "chrome-158-simple",
+  "date": "2026-12-05T17:30:00.805Z",
+  "options": {
+    "image": "nestjs-pdf-bench:chrome-158",
+    "name": "chrome-158-simple",
+    "browser": "chrome",
+    "headless": "true",
+    "scenarios": "simple",
+    "concurrency": "1,2,5,10",
+    "requests": "3",
+    "pdf-error": false,
+    "memory": "1g",
+    "cpus": "2",
+    "soak": "0",
+    "port": "3999"
+  },
+  "levels": [
+    {
+      "scenario": "simple",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 614,
+      "p95": 708,
+      "rps": 1.62,
+      "peakMb": 198,
+      "peakTotalMb": 220,
+      "peakProcs": 16,
+      "afterMb": 43,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 1158,
+      "p95": 1237,
+      "rps": 1.75,
+      "peakMb": 344,
+      "peakTotalMb": 387,
+      "peakProcs": 31,
+      "afterMb": 44,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 5,
+      "total": 15,
+      "errors": 0,
+      "pdfKb": 18,
+      "p50": 2811,
+      "p95": 3464,
+      "rps": 1.74,
+      "peakMb": 724,
+      "peakTotalMb": 811,
+      "peakProcs": 67,
+      "afterMb": 46,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "simple",
+      "concurrency": 10,
+      "total": 30,
+      "errors": 29,
+      "pdfKb": 18,
+      "p50": 34836,
+      "p95": 120000,
+      "rps": 0.16,
+      "peakMb": 944,
+      "peakTotalMb": 1024,
+      "peakProcs": 104,
+      "afterMb": 524,
+      "afterProcs": 51
+    }
+  ],
+  "startup": {
+    "ms": 557,
+    "peakMb": 37
+  },
+  "idle": {
+    "avgMb": 38,
+    "endMb": 38,
+    "procs": 1
+  },
+  "final": {
+    "avgMb": 524,
+    "endMb": 524,
+    "procs": 51
+  },
+  "oomKilled": true,
+  "logsTail": "\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:32:06 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m\n\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:32:18 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m"
+}

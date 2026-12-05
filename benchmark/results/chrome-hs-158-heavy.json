@@ -1,0 +1,81 @@
+{
+  "name": "chrome-hs-158-heavy",
+  "date": "2026-12-05T17:28:24.427Z",
+  "options": {
+    "image": "nestjs-pdf-bench:chrome-hs-158",
+    "name": "chrome-hs-158-heavy",
+    "browser": "chrome-headless-shell",
+    "headless": "shell",
+    "scenarios": "heavy",
+    "concurrency": "1,2,5,10",
+    "requests": "3",
+    "pdf-error": false,
+    "memory": "1g",
+    "cpus": "2",
+    "soak": "0",
+    "port": "3999"
+  },
+  "levels": [
+    {
+      "scenario": "heavy",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 3481,
+      "p50": 1413,
+      "p95": 1481,
+      "rps": 0.71,
+      "peakMb": 375,
+      "peakTotalMb": 390,
+      "peakProcs": 10,
+      "afterMb": 74,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 3482,
+      "p50": 1777,
+      "p95": 1879,
+      "rps": 1.11,
+      "peakMb": 674,
+      "peakTotalMb": 700,
+      "peakProcs": 19,
+      "afterMb": 75,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 5,
+      "total": 15,
+      "errors": 15,
+      "pdfKb": 0,
+      "p50": 2934,
+      "p95": 31133,
+      "rps": 0.42,
+      "peakMb": 977,
+      "peakTotalMb": 1024,
+      "peakProcs": 123,
+      "afterMb": 834,
+      "afterProcs": 121
+    }
+  ],
+  "startup": {
+    "ms": 823,
+    "peakMb": 38
+  },
+  "idle": {
+    "avgMb": 38,
+    "endMb": 38,
+    "procs": 1
+  },
+  "final": {
+    "avgMb": 834,
+    "endMb": 834,
+    "procs": 121
+  },
+  "oomKilled": true,
+  "logsTail": "\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:29:35 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m\n\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:29:35 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m"
+}

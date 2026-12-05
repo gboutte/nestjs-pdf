@@ -1,0 +1,81 @@
+{
+  "name": "chrome-158-heavy",
+  "date": "2026-12-05T17:34:01.924Z",
+  "options": {
+    "image": "nestjs-pdf-bench:chrome-158",
+    "name": "chrome-158-heavy",
+    "browser": "chrome",
+    "headless": "true",
+    "scenarios": "heavy",
+    "concurrency": "1,2,5,10",
+    "requests": "3",
+    "pdf-error": false,
+    "memory": "1g",
+    "cpus": "2",
+    "soak": "0",
+    "port": "3999"
+  },
+  "levels": [
+    {
+      "scenario": "heavy",
+      "concurrency": 1,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 3482,
+      "p50": 1997,
+      "p95": 2121,
+      "rps": 0.5,
+      "peakMb": 524,
+      "peakTotalMb": 550,
+      "peakProcs": 16,
+      "afterMb": 70,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 2,
+      "total": 10,
+      "errors": 0,
+      "pdfKb": 3482,
+      "p50": 2885,
+      "p95": 3006,
+      "rps": 0.69,
+      "peakMb": 918,
+      "peakTotalMb": 962,
+      "peakProcs": 31,
+      "afterMb": 92,
+      "afterProcs": 1
+    },
+    {
+      "scenario": "heavy",
+      "concurrency": 5,
+      "total": 15,
+      "errors": 15,
+      "pdfKb": 0,
+      "p50": 3458,
+      "p95": 34570,
+      "rps": 0.23,
+      "peakMb": 954,
+      "peakTotalMb": 1024,
+      "peakProcs": 102,
+      "afterMb": 837,
+      "afterProcs": 76
+    }
+  ],
+  "startup": {
+    "ms": 554,
+    "peakMb": 37
+  },
+  "idle": {
+    "avgMb": 38,
+    "endMb": 38,
+    "procs": 1
+  },
+  "final": {
+    "avgMb": 846,
+    "endMb": 847,
+    "procs": 76
+  },
+  "oomKilled": true,
+  "logsTail": "\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:35:29 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m\n\u001b[33m[Nest] 1  - \u001b[39m12/05/2026, 5:35:52 PM \u001b[33m   WARN\u001b[39m \u001b[38;5;3m[ExpressAdapter] \u001b[39m\u001b[33mContent-Type doesn't match Reply body, you might need a custom ExceptionFilter for non-JSON responses\u001b[39m"
+}
