@@ -69,10 +69,17 @@ process.on('SIGINT', () => { cleanup(); process.exit(130); });
 
 // ---------------------------------------------------------------- sampling
 const read = (file) => readFileSync(join(cgroup, file), 'utf8');
+// `memory.current` includes the page cache (e.g. the Chrome binary read from
+// disk), which the kernel can reclaim. The main metric is anon + shmem, i.e. the
+// memory really used by the processes; `total` is kept for reference.
 function sample() {
   try {
+    const stat = Object.fromEntries(
+      read('memory.stat').split('\n').filter(Boolean).map((l) => { const [k, v] = l.split(' '); return [k, Number(v)]; }),
+    );
     return {
-      mem: Number(read('memory.current')),
+      mem: stat.anon + stat.shmem,
+      total: Number(read('memory.current')),
       procs: read('cgroup.procs').split('\n').filter(Boolean).length,
     };
   } catch {
@@ -85,6 +92,7 @@ class Window {
   add(s) { if (s) this.samples.push(s); }
   get peakMb() { return mb(Math.max(0, ...this.samples.map((s) => s.mem))); }
   get avgMb() { return this.samples.length ? mb(this.samples.reduce((a, s) => a + s.mem, 0) / this.samples.length) : 0; }
+  get peakTotalMb() { return mb(Math.max(0, ...this.samples.map((s) => s.total))); }
   get peakProcs() { return Math.max(0, ...this.samples.map((s) => s.procs)); }
 }
 let current = null;
@@ -154,10 +162,10 @@ try {
       const total = Math.max(10, c * Number(opt.requests));
       const { window, result } = await measure(() => load(scenario, c, total));
       const after = await settle(3000);
-      const level = { scenario, concurrency: c, ...result, peakMb: window.peakMb, peakProcs: window.peakProcs, afterMb: after.endMb, afterProcs: after.procs };
+      const level = { scenario, concurrency: c, ...result, peakMb: window.peakMb, peakTotalMb: window.peakTotalMb, peakProcs: window.peakProcs, afterMb: after.endMb, afterProcs: after.procs };
       results.levels.push(level);
       console.log(
-        `[${opt.name}] ${scenario} c=${c}: peak ${level.peakMb}MB / ${level.peakProcs} procs, ` +
+        `[${opt.name}] ${scenario} c=${c}: peak ${level.peakMb}MB (total ${level.peakTotalMb}MB) / ${level.peakProcs} procs, ` +
         `after ${level.afterMb}MB / ${level.afterProcs} procs, p50 ${level.p50}ms p95 ${level.p95}ms, ` +
         `${level.rps} pdf/s, errors ${level.errors}/${total}`,
       );
